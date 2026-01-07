@@ -57,8 +57,8 @@ cd your-repo-name
 2. **Create and activate a virtual environment**
 
 ```bash
-python -m venv venv
-source venv/bin/activate   # On Windows: venv\Scripts\activate
+python -m venv env
+source env/bin/activate   # On Windows: env\Scripts\activate
 ```
 
 3. **Install dependencies**
@@ -153,14 +153,13 @@ Contributions are welcome!
 
 ## 📄 License
 
-This project is licensed under the **MIT License**.
+This project is open source .
 
 ---
 
 ## 👤 Author
-
-- Your Name
-- GitHub: https://github.com/your-username
+- Pushkar Sareen
+- GitHub: https://github.com/pushkar-sareen
 
 ---
 
