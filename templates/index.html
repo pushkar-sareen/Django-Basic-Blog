@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+		<!-- Wrapper -->
+			<div id="wrapper" class="fade-in">
+
+				<!-- Intro -->
+					<div id="intro">
+						<h1>Wander the World, One Journey at a Time</h1>
+
+						<p>This is a Django-based web application featuring a fully functional contact form and integrated Placeholder API for dynamic content.</p>
+						<ul class="actions">
+							<li><a href="#header" class="button icon solid solo fa-arrow-down scrolly">Continue</a></li>
+						</ul>
+					</div>
+
+				<!-- Header -->
+					<header id="header">
+						<a href="{% url 'homepage'%}" class="logo">Massively</a>
+					</header>
+
+				<!-- Nav -->
+					<nav id="nav">
+						<ul class="links">
+							<li class="active"><a href="{% url 'homepage'%}">Homepage</a></li>
+							<li><a href="{% url 'detail' 1%}">Detail Page</a></li>
+							
+						</ul>
+						
+					</nav>
+
+				<!-- Main -->
+					<div id="main">
+
+						<!-- Featured Post -->
+							<article class="post featured">
+								<header class="major">
+									<span class="date">{% now "F d, Y" %}</span>
+									<h2><a href="#">And this is a<br />
+									massive headline</a></h2>
+									<p>Aenean ornare velit lacus varius enim ullamcorper proin aliquam<br />
+									facilisis ante sed etiam magna interdum congue. Lorem ipsum dolor<br />
+									amet nullam sed etiam veroeros.</p>
+								</header>
+								<a href="#" class="image main"><img src="{% static 'images/pic01.jpg'%}" alt="" /></a>
+								<ul class="actions special">
+									<!-- <li><a href="#" class="button large">Full Story</a></li> -->
+								</ul>
+							</article>
+
+						<!-- Posts -->
+							<section class="posts">
+								{% for i in data|slice:":6" %}
+								<article>
+									<header>
+										<span class="date">{% now "F d, Y" %}</span>
+										<h2><a href="{% url 'detail' i.id %}">{{i.title}}</a></h2>
+									</header>
+									<a href="#" class="image fit"><img src="{% static 'images/pic' %}{{ forloop.counter|stringformat:'02d'}}.jpg" alt="" /></a>
+									<p>{{i.body|truncatewords:10}}</p>
+									<ul class="actions special">
+										<li><a href="{% url 'detail' i.id %}" class="button">Full Story</a></li>
+									</ul>
+								</article>
+								{% endfor %}
+							</section>
+
+						<!-- Footer -->
+							<footer>
+								<div class="pagination">
+									<a href="#" class="previous">Prev</a>
+									<a href="#" class="page active">1</a>
+									<a href="#" class="page">2</a>
+									<a href="#" class="page">3</a>
+									<span class="extra">&hellip;</span>
+									<a href="#" class="page">8</a>
+									<a href="#" class="page">9</a>
+									<a href="#" class="page">10</a>
+									<a href="#" class="next">Next</a>
+								</div>
+							</footer>
+
+					</div>
+{% endblock %}
